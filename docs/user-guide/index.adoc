@@ -1,34 +1,535 @@
 = Användarguide
 TMS
-Version 2026.11.12
+Version 2026.12.03
 :description: Användarguide för TMS
 :docinfo: shared
 :icons: font
+:experimental:
 :toc: left
 :toclevels: 3
 :toc-title: Innehållsförteckning
 :figure-caption: Bild
 :table-caption: Tabell
+:example-caption: Exempel
+:note-caption: Observera
+:tip-caption: Tips
+:warning-caption: Varning
+:important-caption: Viktigt
+:caution-caption: Se upp
 :numbered:
 :nofooter:
 :imagesdir: ./images
 
+== Inledning
+
+TMS är ett ärendehanteringssystem för sambandsuppdrag.
+Under ett uppdrag samarbetar flera insatsgrupper, till exempel ledning, sjukvård och transport.
+Det som behöver göras, följas upp eller dokumenteras registreras som *ärenden*.
+Varje ärende har en ansvarig person och en status, och man följer upp det med *noteringar* tills det är klart.
+
+TMS körs i webbläsaren och fungerar på både dator, surfplatta och mobil.
+Ändringar som andra användare gör syns direkt hos alla som har uppdraget öppet.
+
+=== Begrepp
+
+[cols="1,3"]
+|===
+|Begrepp |Betydelse
+
+|Sambandsuppdrag
+|Ett uppdrag, till exempel en övning eller en verklig insats. Allt i TMS hör till ett uppdrag:
+ärenden, noteringar, insatsgrupper, statusar och prioriteter. Uppdrag kallas ibland bara _uppdrag_.
+
+|Bemanning
+|De användare som är kopplade till ett uppdrag. Bara bemannade användare kan välja uppdraget och
+utses till ansvariga för ärenden.
+
+|Insatsgrupp
+|Den grupp eller funktion som ett ärende hör till, till exempel _Sjukvård_ eller _Reservkraft_.
+
+|Ärende
+|Något som ska hanteras och följas upp. Ett ärende har benämning, beskrivning, insatsgrupp,
+ansvarig, status, prioritet och kan ha en position på kartan.
+
+|Notering
+|En anteckning på ett ärende, till exempel vad som har gjorts eller vad som har hänt.
+Noteringar visas med datum, tid och namn på den som skrev dem.
+
+|Status
+|Var i hanteringen ärendet befinner sig, till exempel _Ny_, _Behandlas_ eller _Klar_.
+
+|Prioritet
+|Hur brådskande ärendet är, till exempel _Hög_, _Normal_ eller _Låg_.
+
+|Ansvarig
+|Den person som ska se till att ärendet blir hanterat. Den ansvarige kan delegera arbetet
+men måste ändå bevaka ärendet tills det är klart.
+|===
+
+=== Roller
+
+Vad du ser och kan göra i TMS beror på din roll.
+Rollen tilldelas ditt användarkonto av systemadministratören.
+
+.Roller och menyval
+[cols="1,1,1,1,1",options="header"]
+|===
+|Menyval |Observatör |Operatör |Administratör |Superuser
+
+|Översikt         |Ja |Ja |Ja |Ja
+|Ärenden          |Ja |Ja |Ja |Ja
+|Inställningar    |-  |-  |Ja |Ja
+|Sambandsuppdrag  |-  |-  |-  |Ja
+|===
+
+* *Superuser* skapar och administrerar sambandsuppdrag, bemannar dem och har tillgång till allt.
+* *Administratör* kan dessutom ändra uppdragets inställningar, det vill säga insatsgrupper, statusar och prioriteter.
+* *Operatör* och *Observatör* arbetar med ärenden och noteringar i de uppdrag de är bemannade på.
+
+Avsnitt i guiden som bara gäller vissa roller är märkta med en ruta i början av avsnittet.
+
+[NOTE]
+====
+När en användare bemannas på ett uppdrag väljer man också en roll (se <<bemanna>>).
+Den rollen visas i bemanningslistan men styr för närvarande inte vad användaren får göra.
+Det gör rollen på användarkontot.
+====
+
+[[kom-igang]]
 == Kom igång
 
+=== Logga in
+
+. Öppna TMS adress i webbläsaren. Adressen får du av din systemadministratör.
+. Du skickas till inloggningssidan. Logga in med ditt användarnamn och lösenord.
+. När du är inloggad visas startsidan *Sambandsuppdrag* med de uppdrag som du kan välja.
+
+Om du inte kan logga in, eller inte ser några uppdrag, kontakta systemadministratören.
+
+=== Skärmens delar
+
+// BILD: Hela fönstret med sidomenyn utfälld, ett uppdrag valt och ärendelistan öppen.
+image::sidomeny.png[Skärmens delar]
+
+Överst finns en *verktygsrad* med:
+
+* *Nätverksindikator*: en grön punkt när du har kontakt med nätet och en gul varningstriangel när anslutningen saknas.
+* knappen icon:adjust[] för att växla mellan ljust och mörkt tema,
+* menyn icon:ellipsis-v[] med valet *Logga ut*.
+
+Till vänster finns *sidomenyn* med:
+
+* ditt namn och dina roller,
+* fältet *Välj uppdrag*, där du väljer vilket uppdrag du arbetar i,
+* menyvalen *Översikt*, *Ärenden*, *Inställningar* och *Sambandsuppdrag*, beroende på din roll.
+
+Menyvalen *Översikt*, *Ärenden* och *Inställningar* visas först när du har valt ett uppdrag.
+
+TIP: Klicka på pilen icon:chevron-left[] bredvid ditt namn för att fälla ihop sidomenyn så att bara ikonerna syns.
+På små skärmar är menyn ihopfälld från början. Klicka på menyn för att fälla ut den igen.
+
+Meddelanden från TMS, till exempel _Ärendet har skapats_, visas en kort stund högst upp på skärmen.
+Klicka på btn:[Stäng] om du vill ta bort ett meddelande direkt.
+
+=== Välja uppdrag
+
+// BILD: Startsidan "Sambandsuppdrag" med listan under "Välj uppdrag".
+image::valj-uppdrag.png[Välj uppdrag]
+
+Du kan välja uppdrag på två sätt:
+
+* klicka på uppdraget i listan på startsidan, eller
+* välj uppdraget i fältet *Välj uppdrag* i sidomenyn.
+
+När du väljer ett uppdrag öppnas uppdragets *Översikt*.
+TMS kommer ihåg ditt val till nästa gång.
+
+En Superuser ser alla aktiva uppdrag. Övriga användare ser de uppdrag de är bemannade på.
+
+Om det inte finns några uppdrag visar startsidan _TMS är inte initierat_.
+Då behöver en Superuser först skapa ett sambandsuppdrag.
+
+=== Logga ut
+
+Klicka på menyn icon:ellipsis-v[] uppe till höger och välj *Logga ut*.
+
+[[sambandsuppdrag]]
 == Skapa sambandsuppdrag
 
+NOTE: Gäller: Superuser.
+
+Sambandsuppdrag hanteras under menyvalet *Sambandsuppdrag*. Du kan också klicka på btn:[Hantera uppdrag] på startsidan.
+
+// BILD: Sidan "Sambandsuppdrag" / "Hantera uppdrag" med ett par uppdrag, varav ett arkiverat (överstruket).
+image::sambandsuppdrag.png[Hantera uppdrag]
+
+Listan visar alla uppdrag. Arkiverade uppdrag är överstrukna och grå.
+Till höger om varje uppdrag finns två ikoner:
+
+* icon:users[] öppnar uppdragets bemanning (se <<bemanna>>),
+* icon:pencil[] öppnar uppdraget för redigering.
+
+Om du klickar på ett aktivt uppdrag i listan blir det ditt valda uppdrag.
+
+=== Skapa ett nytt uppdrag
+
+. Klicka på btn:[Skapa nytt uppdrag].
+. Fyll i *Uppdragsnamn*. Fältet är obligatoriskt.
+. Fyll gärna i *Beskrivning av uppdraget*, med högst 4000 tecken. Beskrivningen visas under namnet i uppdragslistan.
+. Klicka på btn:[Skapa].
+
+// BILD: Dialogen "Skapa sambandsuppdrag".
+image::skapa-uppdrag.png[Skapa sambandsuppdrag]
+
+Det nya uppdraget blir aktivt och väljs automatiskt.
+
+När ett uppdrag skapas får det automatiskt följande värden, som sedan kan ändras under *Inställningar*
+(se <<installningar>>):
+
+.Standardvärden för nya uppdrag
+[cols="1,3"]
+|===
+|Insatsgrupper |Ledning, Samband, Sjukvård, Transport, Dricksvatten, Mat, Snöröjning, Räddningstjänst, Reservkraft
+|Statusar      |Ny, Behandlas, Klar
+|Prioriteter   |Hög, Normal, Låg
+|===
+
+Kom ihåg att bemanna uppdraget (se <<bemanna>>). Annars kan andra användare än Superuser inte välja det.
+
+=== Ändra ett uppdrag
+
+. Klicka på icon:pencil[] till höger om uppdraget.
+. Ändra *Uppdragsnamn*, *Beskrivning av uppdraget* eller *Status*.
+. Klicka på btn:[Spara].
+
+=== Arkivera ett uppdrag
+
+När ett uppdrag är avslutat kan du arkivera det i stället för att radera det.
+Ärenden och noteringar finns då kvar.
+
+. Klicka på icon:pencil[] till höger om uppdraget.
+. Välj *Status* _Arkiverat_.
+. Klicka på btn:[Spara].
+
+Ett arkiverat uppdrag visas inte i fältet *Välj uppdrag* för Superuser.
+Det kan aktiveras igen genom att du sätter status till _Aktivt_.
+
+=== Radera ett uppdrag
+
+. Klicka på icon:pencil[] till höger om uppdraget.
+. Klicka på btn:[Radera].
+. Bekräfta med btn:[Bekräfta] i dialogen _Radera sambandsuppdrag_.
+
+WARNING: När ett uppdrag raderas försvinner all data som hör till uppdraget: ärenden, noteringar och inställningar.
+Det går inte att ångra. Arkivera hellre uppdraget om du kan behöva informationen senare.
+
+[[bemanna]]
 == Bemanna sambandsuppdrag
 
+NOTE: Gäller: Superuser.
+
+Bemanningen avgör vilka användare som kan välja uppdraget och vilka som kan bli ansvariga för ärenden i det.
+
+. Gå till *Sambandsuppdrag*.
+. Klicka på icon:users[] till höger om uppdraget. Dialogen *Bemanning* öppnas.
+. Skriv några tecken av användarens namn i fältet *Sök användare* och välj användaren i listan.
+. Välj en *Roll*: Observatör, Operatör, Administratör eller Superuser.
+. Klicka på icon:plus[] till höger om rollfältet för att lägga till användaren.
+. Upprepa för fler användare. Klicka på btn:[Stäng] när du är klar.
+
+// BILD: Dialogen "Bemanning" med sökfält, rollval och ett par bemannade användare.
+image::bemanning.png[Bemanning]
+
+Under sökfältet visas de användare som redan är bemannade, med sin roll.
+
+TIP: Om du vill ändra rollen för en bemannad användare lägger du till användaren igen med den nya rollen.
+
+[NOTE]
+====
+* Användare måste ha ett användarkonto innan de kan bemannas. Kontot skapas av systemadministratören.
+* Rollen som väljs här visas i bemanningen men styr för närvarande inte behörigheten (se <<_roller>>).
+* Det går för närvarande inte att ta bort en bemannad användare i TMS. Kontakta systemadministratören om det behövs.
+====
+
+[[oversikt]]
+== Översikt
+
+Översikten visar hur många ärenden uppdraget har per insatsgrupp.
+Den öppnas när du väljer ett uppdrag, och du når den också via menyvalet *Översikt*.
+
+// BILD: Översikten med några insatsgrupper och siffror per status och prioritet.
+image::oversikt.png[Översikt]
+
+Varje insatsgrupp som har ärenden visas som ett eget kort.
+I kortet finns en rad per status, och på raden visas en etikett per prioritet med antalet ärenden.
+
+[example]
+Raden _Ny_ med etiketten _Hög_ och siffran 3 i kortet _Sjukvård_ betyder att insatsgruppen Sjukvård har
+tre nya ärenden med hög prioritet.
+
+Insatsgrupper utan ärenden visas inte i översikten.
+
+[[arenden]]
 == Ärenden
 
-=== Översikt
+=== Ärendelista
 
-Ett ärende innehåller följande attribut:
+Välj *Ärenden* i sidomenyn för att se uppdragets ärenden.
 
-- Beskrivning
-- Insatsgrupp
-- Ansvarig
-- Status
-- Prioritet
-- Noteringar
-- Karta
+// BILD: Ärendelistan med filterfälten i verktygsraden och några ärenden.
+image::arendelista.png[Ärendelista]
+
+Listan har följande kolumner:
+
+[cols="1,3"]
+|===
+|Kolumn |Innehåll
+
+|Namn        |Ärendets benämning.
+|Beskrivning |Början av beskrivningen.
+|Tilldelad   |Initialerna för den ansvarige. Håll muspekaren över initialerna för att se hela namnet.
+|Insatsgrupp |Insatsgrupp med ikon.
+|Status      |Status med ikon och färg.
+|Prioritet   |Prioritet med ikon och färg.
+|Skapat      |Datum och tid när ärendet skapades.
+|===
+
+På mobil och andra små skärmar visas bara kolumnerna Namn, Insatsgrupp, Status och Prioritet.
+
+Klicka på ett ärende för att öppna det.
+Klicka på en kolumnrubrik för att sortera listan på den kolumnen.
+Längst ned i listan kan du bläddra mellan sidor och välja hur många ärenden som visas per sida.
+
+==== Filtrera och söka
+
+I verktygsraden finns tre filter: *Insatsgrupp*, *Status* och *Prioritet*.
+Du kan välja ett eller flera värden i varje filter.
+Listan visar då bara ärenden som matchar alla filter du har valt.
+Ta bort ett val genom att klicka på krysset i dess etikett.
+
+[example]
+Välj _Ny_ och _Behandlas_ under *Status* för att bara se ärenden som inte är klara.
+
+Under listan finns ett sökfält, märkt icon:search[].
+Skriv ett ord för att bara visa ärenden där ordet förekommer, till exempel i namnet eller beskrivningen.
+
+==== Uppdatera listan
+
+Listan uppdateras automatiskt när någon registrerar eller ändrar ett ärende.
+Ett meddelande visas då, till exempel _Nya ärenden har registrerats_ eller _Ärenden har uppdaterats_.
+
+Klicka på uppdateringsknappen icon:refresh[] i verktygsraden för att hämta listan på nytt.
+
+TIP: *Dubbelklicka* på uppdateringsknappen för att slå på automatisk uppdatering var 30:e sekund.
+Knappens ikon ändras medan automatisk uppdatering är på.
+Dubbelklicka igen för att stänga av den.
+
+=== Skapa ärende
+
+. Gå till *Ärenden* och klicka på btn:[Skapa nytt ärende], eller tryck kbd:[Alt+N].
+. Fyll i fälten enligt tabellen nedan.
+. Ange gärna ärendets position på kartan (se <<karta>>).
+. Klicka på btn:[Spara] eller tryck kbd:[Alt+S].
+
+// BILD: Ett nytt ärende i redigeringsläge med fälten ifyllda.
+image::arende-redigera.png[Skapa ärende]
+
+.Fält i ett ärende
+[cols="1,1,3",options="header"]
+|===
+|Fält |Obligatoriskt |Beskrivning
+
+|Benämning   |Ja  |En kort rubrik som beskriver ärendet.
+|Beskrivning |Nej |En utförligare beskrivning. Fältet växer när du skriver.
+|Insatsgrupp |Ja  |Den insatsgrupp som ärendet hör till.
+|Ansvarig    |Nej |Personen som ansvarar för ärendet. Bara användare som är bemannade på uppdraget går att välja.
+|Status      |Ja  |Är förvald till _Ny_ för nya ärenden.
+|Prioritet   |Ja  |Hur brådskande ärendet är.
+|===
+
+När ärendet är sparat visas meddelandet _Ärendet har skapats_ och ärendet öppnas.
+Först därefter kan du skriva noteringar på det.
+
+Klicka på icon:times[] uppe till höger om du vill avbryta utan att spara och gå tillbaka till ärendelistan.
+
+=== Visa ärende
+
+När du öppnar ett ärende visas det i läsläge.
+
+// BILD: Ett ärende i läsläge med några noteringar och kartan utfälld.
+image::arende-visa.png[Visa ärende]
+
+Överst står ärendets benämning och insatsgrupp.
+Under den visas beskrivning, insatsgrupp, ansvarig (namn och e-postadress), status med datum och tid när ärendet skapades, och prioritet.
+Längre ned finns panelerna *Noteringar* och *Karta*.
+
+Knapparna i verktygsraden:
+
+[cols="1,3"]
+|===
+|icon:refresh[] (kbd:[Alt+R]) |Hämtar ärendet på nytt.
+|btn:[Redigera] (kbd:[Alt+N]) |Byter till redigeringsläge.
+|icon:times[]               |Stänger ärendet och går tillbaka till ärendelistan.
+|===
+
+=== Ändra ärende
+
+. Öppna ärendet och klicka på btn:[Redigera].
+. Ändra de fält du vill, till exempel *Status* när arbetet har kommit igång eller *Ansvarig* när ärendet delegeras.
+. Klicka på btn:[Spara] eller tryck kbd:[Alt+S].
+
+Klicka på icon:times[] för att avbryta. Dina ändringar slängs och ärendet visas i läsläge igen.
+
+[NOTE]
+====
+Om en annan användare ändrar ärendet medan du har det öppet visas meddelandet
+_Ärendet har uppdaterats av annan användare_.
+
+* I läsläge hämtas ärendet då om automatiskt.
+* I redigeringsläge byter uppdateringsknappen ikon som en varning.
+  Om du sparar kan ditt ärende inte sparas (_Ärendet kunde inte sparas_).
+  Ärendet laddas då om med den andra användarens ändringar och du får göra om din ändring.
+====
+
+TIP: Ett vanligt arbetssätt är att ett ärende skapas med status _Ny_, får status _Behandlas_ när en ansvarig har tagit sig an det,
+och får status _Klar_ när det är löst. Skriv en notering vid varje viktig händelse så att det går att följa vad som har hänt.
+
+[[karta]]
+=== Karta
+
+Ett ärende kan ha en position på kartan.
+Panelen *Karta* visar ärendets koordinater, eller texten _Karta_ om ärendet saknar position.
+Klicka på panelen för att fälla ut eller fälla ihop kartan.
+Om ärendet har en position fälls kartan ut automatiskt när du öppnar ärendet.
+
+// BILD: Kartan utfälld i redigeringsläge med en markör placerad.
+image::karta.png[Karta]
+
+*Ange position*
+
+. Öppna ärendet i redigeringsläge (btn:[Redigera] eller btn:[Skapa nytt ärende]).
+. Fäll ut kartan.
+. Klicka på platsen i kartan. Markören flyttas dit och kartan zoomar in.
+  Du kan klicka igen för att justera positionen.
+. Klicka på btn:[Spara]. Positionen sparas tillsammans med ärendet.
+
+*Ta bort position*
+
+I redigeringsläge finns knappen icon:map-marker[] med en överstrykning i kartpanelen. Klicka på den och spara ärendet.
+
+[NOTE]
+====
+* Om ärendet saknar position visas kartan kring din egen position, om webbläsaren får använda den.
+  Webbläsaren kan fråga om du tillåter det. Annars visas uppdragets standardområde.
+* Zooma med knapparna *+* och *−* i kartan. Det går inte att zooma med mushjulet.
+====
+
+=== Noteringar
+
+Noteringar används för att dokumentera vad som händer i ärendet.
+Panelen *Noteringar* visar hur många noteringar ärendet har.
+Klicka på panelen för att visa eller dölja dem.
+
+Varje notering visas med datum, tid och namnet på den som skrev den.
+
+*Skriv en notering*
+
+. Öppna ärendet. Det behöver inte vara i redigeringsläge.
+. Klicka på icon:plus[] i panelen *Noteringar*. Dialogen *Registrera ny notering* öppnas.
+. Skriv din notering, med högst 4000 tecken.
+. Klicka på btn:[Spara].
+
+// BILD: Dialogen "Registrera ny notering".
+image::notering.png[Registrera ny notering]
+
+*Ändra eller ta bort en notering*
+
+. Klicka på pennan icon:pencil[] till höger i noteringen. Dialogen *Ändra notering* öppnas.
+. Ändra texten och klicka på btn:[Spara], eller klicka på btn:[Ta bort] för att radera noteringen.
+
+[[installningar]]
+== Inställningar
+
+NOTE: Gäller: Administratör och Superuser.
+
+Under *Inställningar* anger du vilka insatsgrupper, statusar och prioriteter som finns i det valda uppdraget.
+Inställningarna gäller bara det uppdrag som är valt. Varje uppdrag har sina egna.
+
+// BILD: Sidan "Inställningar" med de tre korten Insatsgrupp, Status och Prioritet.
+image::installningar.png[Inställningar]
+
+Sidan har tre kort: *Insatsgrupp*, *Status* och *Prioritet*.
+
+* Klicka på icon:plus[] i ett kort för att lägga till ett nytt värde.
+* Klicka på ett befintligt värde för att ändra eller radera det.
+
+I dialogen finns följande:
+
+[cols="1,1,3",options="header"]
+|===
+|Fält |Finns för |Beskrivning
+
+|Benämning |Alla |Namnet som visas i listor och på ärenden.
+|Ikon      |Alla |Ikonen som visas bredvid namnet.
+|Färg      |Status, Prioritet |Färg på ikonen. Välj bland färgrutorna.
+|Roller / behörigheter |Insatsgrupp |Se nedan.
+|===
+
+Klicka på btn:[Spara] för att spara, btn:[Radera] för att ta bort värdet eller btn:[Stäng] för att avbryta.
+
+[[behorigheter]]
+=== Behörigheter per insatsgrupp
+
+För en insatsgrupp kan du ange vilka roller som får *Skapa*, *Läsa*, *Uppdatera* och *Radera*.
+Skriv rollens namn, till exempel `tms-operator`, och tryck kbd:[Enter]. Du kan ange flera roller.
+
+* Om fältet *Läsa* är tomt kan alla se insatsgruppen.
+* Om du anger roller i *Läsa* visas insatsgruppen bara för användare med någon av de rollerna. Superuser ser alltid alla insatsgrupper.
+
+NOTE: För närvarande används bara *Läsa*. Fälten *Skapa*, *Uppdatera* och *Radera* sparas men påverkar ännu inte vad användarna får göra.
+
+=== Att tänka på
+
+[WARNING]
+====
+* Byt inte namn på statusen *Ny*. TMS använder den som förvald status för nya ärenden.
+  Om den heter något annat måste status väljas manuellt varje gång ett ärende skapas.
+* Radera inte en insatsgrupp, status eller prioritet som används av befintliga ärenden.
+  Byt i stället namn på den eller flytta ärendena först.
+====
+
+== Kortkommandon
+
+Kortkommandona använder webbläsarens _accesskey_.
+I de flesta webbläsare på Windows och Linux trycker du kbd:[Alt] tillsammans med bokstaven.
+I Firefox är det kbd:[Alt+Shift], och på Mac är det kbd:[Ctrl+Option].
+
+[cols="1,1,3",options="header"]
+|===
+|Tangent |Var |Funktion
+
+|kbd:[Alt+N] |Ärendelista |Skapa nytt ärende
+|kbd:[Alt+N] |Ärende i läsläge |Redigera ärendet
+|kbd:[Alt+S] |Ärende i redigeringsläge |Spara ärendet
+|kbd:[Alt+S] |Dialoger |Spara eller skapa
+|kbd:[Alt+R] |Ärende |Hämta ärendet på nytt
+|kbd:[Esc]   |Dialoger |Stäng dialogen
+|===
+
+== Vanliga frågor
+
+*Jag ser inga menyval för Översikt och Ärenden.*::
+Du har inte valt något uppdrag. Välj ett uppdrag i fältet *Välj uppdrag* i sidomenyn.
+
+*Uppdraget jag ska arbeta i finns inte i listan.*::
+Du är inte bemannad på uppdraget, eller så är det arkiverat. Kontakta den som administrerar uppdraget.
+
+*Jag kan inte välja en viss person som ansvarig.*::
+Bara användare som är bemannade på uppdraget kan bli ansvariga. Be en Superuser att bemanna personen.
+
+*Jag ser inte en viss insatsgrupp.*::
+Insatsgruppen kan vara begränsad till vissa roller under *Inställningar* (se <<behorigheter>>).
+
+*Nätverksindikatorn visar en gul varningstriangel.*::
+Din enhet har tappat kontakten med nätet. Vänta tills indikatorn blir grön igen innan du sparar ändringar
+och uppdatera sedan sidan för att se de senaste ärendena.
